@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Website editor | iTechCare</title>
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <a class="admin-brand" href="../">iTechCare <span>Editor</span></a>
+    <div class="header-actions">
+      <a href="../" target="_blank" rel="noopener">View website</a>
+      <button id="logout" class="button-secondary" type="button">Sign out</button>
+    </div>
+  </header>
+  <main class="dashboard-layout">
+    <aside class="editor-panel">
+      <div class="panel-heading">
+        <div>
+          <h1>Website content</h1>
+          <p>Edit text and media links, then save them to Cloudflare D1.</p>
+        </div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Loading editor…</p>
+      <div id="fields" class="field-groups"></div>
+      <div class="save-bar">
+        <button id="save" type="button" disabled>Save changes</button>
+        <small>Changes publish immediately after saving.</small>
+      </div>
+    </aside>
+    <section class="preview-panel" aria-label="Live website preview">
+      <div class="preview-heading">Live preview</div>
+      <iframe id="preview" title="Website preview" src="../"></iframe>
+    </section>
+  </main>
+  <script src="../assets/js/admin-dashboard.js" defer></script>
+</body>
+</html>

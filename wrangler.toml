@@ -1,0 +1,9 @@
+name = "itechcare-website"
+compatibility_date = "2026-12-03"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "itechcare-content"
+database_id = "f3ca3499-10c7-4eb6-b024-1710ec038605"
+migrations_dir = "migrations"
