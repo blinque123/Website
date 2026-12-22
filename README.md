@@ -6,24 +6,27 @@ site; manually visit `/dashboard/` to be redirected to sign-in or the editor.
 Page content, the admin account, and sessions are stored in Cloudflare D1. Images
 remain in their current static locations or can be supplied as HTTPS image URLs.
 
-## Configure Cloudflare Pages and D1
+## Configure and deploy Cloudflare Pages
 
-1. Install or run Wrangler (`npx wrangler`) and authenticate with
-   `npx wrangler login`.
-2. Create the database: `npx wrangler d1 create itechcare-content`.
-3. Copy the returned database ID into `wrangler.toml`, replacing
-   `REPLACE_WITH_YOUR_D1_DATABASE_ID`. Keep the `DB` binding and database name
-   consistent with the D1 configuration in Cloudflare Pages.
-4. Apply the schema to the remote database:
+This is a **Pages** project, not a Workers script. Deploy it with
+`wrangler pages deploy`, not `wrangler deploy`; do not add a Worker `main`
+entry point or `[assets]` section.
+
+1. Authenticate with Wrangler: `npx wrangler login`.
+2. Ensure the Pages project `itechcare-website` exists. If it does not, create
+   it with `npx wrangler pages project create itechcare-website`.
+3. Confirm `wrangler.toml` has the D1 database ID for `itechcare-content` and
+   the `DB` binding. Apply the schema to that remote database:
    `npx wrangler d1 migrations apply itechcare-content --remote`.
-5. Create an admin account locally with
+4. Create an admin account locally with
    `node scripts/create-admin.mjs admin`. Enter a password of at least 12
    characters. The script prints a SQL upsert containing only the salted
    PBKDF2 hash; run that SQL in the D1 console or with
    `npx wrangler d1 execute itechcare-content --remote --command "<generated SQL>"`.
-6. Deploy this folder as the Cloudflare Pages output directory. The checked-in
-   `wrangler.toml` sets the output directory to `.` and enables the D1 Pages
-   Functions binding.
+5. From this project directory, deploy with:
+   `npx wrangler pages deploy . --project-name=itechcare-website`.
+   The `pages_build_output_dir` and Pages Functions/D1 binding are configured
+   in `wrangler.toml`.
 
 For local development, create a local D1 database with Wrangler, apply the
 migrations with `--local`, add a local admin using the generated SQL with
@@ -44,3 +47,4 @@ The admin session uses a Secure, HttpOnly, SameSite cookie and expires after
 eight hours. Passwords are stored as salted PBKDF2 hashes; D1 stores only
 hashed session tokens. Sign-in is temporarily rate-limited after repeated
 failed attempts. Do not publish the generated admin SQL or password.
+"# Website" 

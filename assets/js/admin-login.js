@@ -20,6 +20,13 @@
           password:form.elements.password.value
         })
       });
+      const contentType=response.headers.get('content-type')||'';
+      if(!contentType.toLowerCase().includes('application/json')){
+        throw new Error(
+          `Login service returned an unexpected response (HTTP ${response.status}). `+
+          'Check that Pages Functions are deployed for this site.'
+        );
+      }
       const result=await response.json();
       if(!response.ok)throw new Error(result.error||'Sign-in failed.');
       location.replace('/dashboard/');

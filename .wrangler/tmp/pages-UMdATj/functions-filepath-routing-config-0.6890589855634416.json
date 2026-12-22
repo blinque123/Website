@@ -1,0 +1,53 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/auth/login",
+      "mountPath": "/api/auth",
+      "method": "POST",
+      "module": [
+        "api/auth/login.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/auth/logout",
+      "mountPath": "/api/auth",
+      "method": "POST",
+      "module": [
+        "api/auth/logout.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/auth/session",
+      "mountPath": "/api/auth",
+      "method": "GET",
+      "module": [
+        "api/auth/session.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/content",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/content.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/content",
+      "mountPath": "/api",
+      "method": "PUT",
+      "module": [
+        "api/content.js:onRequestPut"
+      ]
+    },
+    {
+      "routePath": "/dashboard/:path*",
+      "mountPath": "/dashboard",
+      "method": "GET",
+      "module": [
+        "dashboard/[[path]].js:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}
